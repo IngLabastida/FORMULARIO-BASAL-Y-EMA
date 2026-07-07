@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Basal - Proyecto de Psicología</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --text-muted: #4b5563;
+            --border: #e5e7eb;
+        }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .header h1 { margin: 0; font-size: 24px; }
+        .header p { margin: 10px 0 0 0; opacity: 0.9; font-size: 14px; }
+        .section-card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        .form-group p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: -4px 0 8px 0;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        input:focus, select:focus {
+            outline: 2px solid var(--primary);
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .radio-item, .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .radio-item:hover, .checkbox-item:hover {
+            background-color: #f9fafb;
+        }
+        .radio-item input, .checkbox-item input {
+            margin: 0;
+            width: 18px;
+            height: 18px;
+        }
+        .likert-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .likert-table th, .likert-table td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: center;
+        }
+        .likert-table th {
+            background-color: #f9fafb;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .likert-table td:first-child {
+            text-align: left;
+            font-weight: 500;
+            font-size: 14px;
+            width: 40%;
+        }
+        .likert-table input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .conditional-block {
+            display: none;
+            background-color: #f9fafb;
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 6px 6px 0;
+            margin-top: 10px;
+        }
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+        }
+        .submit-btn:hover { background-color: var(--primary-hover); }
+        @media (max-width: 600px) {
+            .likert-table, .likert-table thead, .likert-table tbody, .likert-table th, .likert-table td, .likert-table tr { display: block; }
+            .likert-table thead { display: none; }
+            .likert-table tr { margin-bottom: 15px; border: 1px solid var(--border); padding: 10px; border-radius: 6px; background: white;}
+            .likert-table td:first-child { width: 100%; padding-bottom: 10px; border: none;}
+            .likert-table td { display: flex; justify-content: space-between; align-items: center; border: none; padding: 6px 0;}
+            .likert-table td::before { content: attr(data-label); font-size: 12px; font-weight: 600; color: var(--text-muted); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Estudio Académico de Psicología</h1>
+        <p>Formulario escolar sobre procesos atencionales, afrontamiento e interacciones. Participación voluntaria, anónima y confidencial. Uso exclusivo para análisis estadístico en clase. ¡Gracias!</p>
+    </div>
+
+    <form action="https://formsubmit.co/josecarlo.labastidaberrelleza.fic@uas.edu.mx" method="POST">
+        
+        <input type="hidden" name="_cc" value="genesisrguezlopez@gmail.com">
+        <input type="hidden" name="_subject" value="Nuevo registro: Formulario Basal Psicología">
+        
+        <div class="section-card">
+            <div class="section-title">Demográficos</div>
+            
+            <div class="form-group">
+                <label>ID del participante:</label>
+                <input type="text" name="ID_Participante" required placeholder="Ej. P-001">
+            </div>
+
+            <div class="form-group">
+                <label>ID del entrevistador:</label>
+                <input type="text" name="ID_Entrevistador" required placeholder="Ej. E-05">
+            </div>
+
+            <div class="form-group">
+                <label>¿Cuántos años tienes?</label>
+                <input type="number" name="Edad" required min="1" max="120">
+            </div>
+
+            <div class="form-group">
+                <label>¿Con qué género te identificas?</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="Genero" value="Masculino" required> Masculino</label>
+                    <label class="radio-item"><input type="radio" name="Genero" value="Femenino"> Femenino</label>
+                    <label class="radio-item"><input type="radio" name="Genero" value="No binario"> No binario</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>¿Cuántos años de estudio efectivamente completados tienes?</label>
+                <input type="number" name="Anos_Estudio" required min="0">
+            </div>
+
+            <div class="form-group">
+                <label>Situación laboral en los últimos 30 días previos a este momento:</label>
+                <select name="Situacion_Laboral" required>
+                    <option value="">Selecciona una opción...</option>
+                    <option value="Estudiante">Estudiante</option>
+                    <option value="Trabaja y estudia">Trabaja y estudia</option>
+                    <option value="Labores del hogar">Labores del hogar</option>
+                    <option value="Sin empleo">Sin empleo</option>
+                    <option value="Trabajo de medio tiempo">Trabajo de medio tiempo</option>
+                    <option value="Trabajo de tiempo completo">Trabajo de tiempo completo</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>¿Actualmente tienes pareja?</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="Tiene_Pareja" value="Si" id="pareja_si" required> Sí</label>
+                    <label class="radio-item"><input type="radio" name="Tiene_Pareja" value="No" id="pareja_no"> No</label>
+                </div>
+                
+                <div id="bloque_pareja" class="conditional-block">
+                    <label>Qué opción describe mejor su situación de pareja:</label>
+                    <div class="radio-group">
+                        <label class="radio-item"><input type="radio" name="Situacion_Pareja" value="Casado"> Casado</label>
+                        <label class="radio-item"><input type="radio" name="Situacion_Pareja" value="Viviendo juntos"> Viviendo juntos</label>
+                        <label class="radio-item"><input type="radio" name="Situacion_Pareja" value="Nos reconocemos como pareja pero no vivimos juntos"> Nos reconocemos como pareja...</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>¿Cuál es tu nacionalidad? (Marcar todas las que apliquen):</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="checkbox" name="Nacionalidad_Mexicana" value="Sí"> Mexicana</label>
+                    <label class="checkbox-item"><input type="checkbox" name="Nacionalidad_Estadounidense" value="Sí"> Estadounidense</label>
+                    <label class="checkbox-item"><input type="checkbox" name="Nacionalidad_Otra" value="Sí"> Otra</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>¿Cuál es tu país de residencia actual?</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="Pais_Residencia" value="Mexico" required> México</label>
+                    <label class="radio-item"><input type="radio" name="Pais_Residencia" value="Estados Unidos"> Estados Unidos</label>
+                    <label class="radio-item"><input type="radio" name="Pais_Residencia" value="Otro"> Otro</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>¿Actualmente te encuentras en tratamiento por problemas de adicciones o salud mental?</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="Tratamiento_SaludMental_Adicciones" value="Adicciones" class="sm-trigger"> Adicciones</label>
+                    <label class="radio-item"><input type="radio" name="Tratamiento_SaludMental_Adicciones" value="Salud mental" class="sm-trigger"> Salud mental</label>
+                    <label class="radio-item"><input type="radio" name="Tratamiento_SaludMental_Adicciones" value="Ninguno" class="sm-trigger" id="sm_ninguno" required> Ninguno</label>
+                </div>
+
+                <div id="bloque_sm" class="conditional-block">
+                    <label>¿Qué tipo de tratamiento recibes?</label>
+                    <div class="radio-group">
+                        <label class="radio-item"><input type="radio" name="Tipo_Tratamiento_SM" value="Medicamento"> Medicamento</label>
+                        <label class="radio-item"><input type="radio" name="Tipo_Tratamiento_SM" value="Terapia psicologica"> Terapia psicológica</label>
+                        <label class="radio-item"><input type="radio" name="Tipo_Tratamiento_SM" value="Otro tipo de tratamiento"> Otro tipo de tratamiento</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title">Específicos del TDAH</div>
+            
+            <div class="form-group">
+                <label>¿Has recibido atención psicológica o psiquiátrica anteriormente?</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="Atencion_Previa" value="Si" required> Sí</label>
+                    <label class="radio-item"><input type="radio" name="Atencion_Previa" value="No"> No</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>¿Alguna vez has sido diagnosticado con algún trastorno psicológico o psiquiátrico?</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="Diagnostico_Trastorno_General" value="Si" required> Sí</label>
+                    <label class="radio-item"><input type="radio" name="Diagnostico_Trastorno_General" value="No"> No</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>¿Alguna vez has sido diagnosticado con TDAH?</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="Diagnosticado_TDAH" value="Si" id="tdah_si" required> Sí</label>
+                    <label class="radio-item"><input type="radio" name="Diagnosticado_TDAH" value="No" id="tdah_no"> No</label>
+                </div>
+
+                <div id="bloque_tdah" class="conditional-block">
+                    <div class="form-group">
+                        <label>¿A qué edad obtuviste el diagnóstico?</label>
+                        <input type="number" name="Edad_Diagnostico_TDAH" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Actualmente recibes tratamiento para el TDAH?</label>
+                        <div class="radio-group">
+                            <label class="radio-item"><input type="radio" name="Tratamiento_Actual_TDAH" value="Si" id="tx_tdah_si"> Sí</label>
+                            <label class="radio-item"><input type="radio" name="Tratamiento_Actual_TDAH" value="No" id="tx_tdah_no"> No</label>
+                        </div>
+                    </div>
+
+                    <div id="bloque_tipo_tx_tdah" class="conditional-block" style="border-left-color: #818cf8;">
+                        <label>¿Qué tipo de tratamiento recibe?</label>
+                        <div class="radio-group">
+                            <label class="radio-item"><input type="radio" name="Tipo_Tratamiento_TDAH" value="Farmacologico"> Farmacológico</label>
+                            <label class="radio-item"><input type="radio" name="Tipo_Tratamiento_TDAH" value="Psicoterapia"> Psicoterapia</label>
+                            <label class="radio-item"><input type="radio" name="Tipo_Tratamiento_TDAH" value="Otro"> Otro</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>¿Algún miembro de tu familia ha sido diagnosticado con TDAH?</label>
+                <div class="radio-group">
+                    <label class="radio-item"><input type="radio" name="Familiar_TDAH" value="Si" required> Sí</label>
+                    <label class="radio-item"><input type="radio" name="Familiar_TDAH" value="No"> No</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title">SWAN Adultos</div>
+            <p>Compare su comportamiento en la <strong>última semana</strong> en relación con personas de su edad.</p>
+            <table class="likert-table">
+                <thead>
+                    <tr>
+                        <th>Ítem</th>
+                        <th>Mucho menos</th>
+                        <th>Menos</th>
+                        <th>Poco menos</th>
+                        <th>Normal</th>
+                        <th>Poco más</th>
+                        <th>Más</th>
+                        <th>Mucho más</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <script>
+                        const preguntasSwan = [
+                            "Presto atención a los detalles y evito errores por descuido.",
+                            "Mantengo la atención en mis tareas y actividades.",
+                            "Pongo atención cuando me hablan directamente.",
+                            "Sigo instrucciones y termino mis tareas o responsabilidades.",
+                            "Organizo mis tareas y actividades.",
+                            "Soy dedicado/a con tareas que requieren concentración, pensar mucho.",
+                            "Mantengo en orden las cosas necesarias para mis actividades.",
+                            "Ignoro lo que es irrelevante para completar mis actividades.",
+                            "Recuerdo actividades que debo realizar a diario.",
+                            "Al estar sentado, me mantengo tranquilo.",
+                            "Me mantengo sentado cuando es requerido.",
+                            "Controlo mis movimientos.",
+                            "Mantengo un nivel de ruido apropiado para la situación.",
+                            "Descanso cuando me lo propongo.",
+                            "Controlo mi actividad verbal (controlo hablar excesivamente).",
+                            "Reflexiono cuando me hacen preguntas.",
+                            "Espero mi turno pacientemente.",
+                            "Entro en conversaciones y actividades apropiadamente.",
+                            "Me siento en calma (sin inquietudes)."
+                        ];
+                        const opcionesSwan = ["Mucho menos", "Menos", "Poco menos", "Normal", "Poco más", "Más", "Mucho más"];
+                        preguntasSwan.forEach((p, index) => {
+                            let n = index + 1;
+                            document.write(`<tr><td>${n}. ${p}</td>`);
+                            opcionesSwan.forEach(o => {
+                                document.write(`<td data-label="${o}"><input type="radio" name="SWAN_Q${n}" value="${o}" required></td>`);
+                            });
+                            document.write(`</tr>`);
+                        });
+                    </script>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title">WEBEXEC</div>
+            <table class="likert-table">
+                <thead>
+                    <tr>
+                        <th>Pregunta</th>
+                        <th>No experimento problema</th>
+                        <th>Algunas veces</th>
+                        <th>Varias veces</th>
+                        <th>Muchísimas veces</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <script>
+                        const preguntasWex = [
+                            "¿Le es difícil mantener la atención en una tarea específica?",
+                            "¿Tiene problemas para concentrarse en una tarea?",
+                            "¿Tiene dificultades para realizar más de una tarea a la vez?",
+                            "¿Tiende a perder el hilo de sus pensamientos?",
+                            "¿Tiene dificultades para acabar lo que empieza?",
+                            "¿Actúa impulsivamente?"
+                        ];
+                        const opcionesWex = ["No experimento este problema", "Algunas veces", "Varias veces", "Muchísimas veces"];
+                        preguntasWex.forEach((p, index) => {
+                            let n = index + 1;
+                            document.write(`<tr><td>wexe${n}. ${p}</td>`);
+                            opcionesWex.forEach(o => {
+                                document.write(`<td data-label="${o}"><input type="radio" name="WEBEXEC_Q${n}" value="${o}" required></td>`);
+                            });
+                            document.write(`</tr>`);
+                        });
+                    </script>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title">Relaciones Interpersonales (Yu y Selby 2013)</div>
+            <p>En la última semana ha sido...</p>
+            <table class="likert-table">
+                <thead>
+                    <tr>
+                        <th>¿Ha sido...?</th>
+                        <th>No experimentado</th>
+                        <th>Algunas veces</th>
+                        <th>Varias veces</th>
+                        <th>Muchísimas veces</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <script>
+                        const preguntasYu = ["criticado?", "insultado?", "rechazado?", "ignorado?", "dado una orden?", "decepcionado de alguien?", "visto feo?"];
+                        preguntasYu.forEach((p, index) => {
+                            document.write(`<tr><td>¿Ha sido ${p}</td>`);
+                            opcionesWex.forEach(o => {
+                                document.write(`<td data-label="${o}"><input type="radio" name="YuSelby_Q${index+1}" value="${o}" required></td>`);
+                            });
+                            document.write(`</tr>`);
+                        });
+                    </script>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title">Preguntas Contextuales y Coping (EMA)</div>
+            <div class="form-group">
+                <label>¿Dónde te encuentras en este momento?</label>
+                <input type="text" name="Contexto_Lugar" required>
+            </div>
+            <div class="form-group">
+                <label>¿Quién te acompaña en este momento?</label>
+                <input type="text" name="Contexto_Acompanante" required>
+            </div>
+            <div class="form-group">
+                <label>EMA 1 (Behavioral D.): ¿Considera que ha renunciado al esfuerzo de conseguir la meta que estaba persiguiendo?</label>
+                <input type="text" name="EMA_Behavioral" required>
+            </div>
+            <div class="form-group">
+                <label>EMA 2 (Mental D.): ¿Ha elegido concentrarse en actividades sustitutivas para alejar el problema de su mente?</label>
+                <input type="text" name="EMA_Mental" required>
+            </div>
+            <div class="form-group">
+                <label>EMA 3 (Denial): ¿Ha fingido mentalmente que el problema no existe?</label>
+                <input type="text" name="EMA_Denial" required>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title">Conflictos Interpersonales (EMA Modificado)</div>
+            <p>Desde la última vez que respondiste...</p>
+            <table class="likert-table">
+                <thead>
+                    <tr>
+                        <th>¿Ha sido...?</th>
+                        <th>No experimentado</th>
+                        <th>Algunas veces</th>
+                        <th>Varias veces</th>
+                        <th>Muchísimas veces</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <script>
+                        preguntasYu.forEach((p, index) => {
+                            document.write(`<tr><td>¿Ha sido ${p}</td>`);
+                            opcionesWex.forEach(o => {
+                                document.write(`<td data-label="${o}"><input type="radio" name="YuSelbyMod_Q${index+1}" value="${o}" required></td>`);
+                            });
+                            document.write(`</tr>`);
+                        });
+                    </script>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title">WEBEXEC Modificado (EMA)</div>
+            <p>Desde la última vez que respondiste...</p>
+            <table class="likert-table">
+                <thead>
+                    <tr>
+                        <th>Síntoma</th>
+                        <th>No experimentado</th>
+                        <th>Algunas veces</th>
+                        <th>Varias veces</th>
+                        <th>Muchísimas veces</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <script>
+                        preguntasWex.forEach((p, index) => {
+                            let n = index + 1;
+                            document.write(`<tr><td>wexe_mod${n}. ${p}</td>`);
+                            opcionesWex.forEach(o => {
+                                document.write(`<td data-label="${o}"><input type="radio" name="WEBEXEC_Mod_Q${n}" value="${o}" required></td>`);
+                            });
+                            document.write(`</tr>`);
+                        });
+                    </script>
+                </tbody>
+            </table>
+        </div>
+
+        <button type="submit" class="submit-btn">Enviar Respuestas</button>
+    </form>
+</div>
+
+<script>
+    // --- Lógica de inputs condicionales ---
+    const parejaSi = document.getElementById('pareja_si');
+    const parejaNo = document.getElementById('pareja_no');
+    const bloquePareja = document.getElementById('bloque_pareja');
+    function togglePareja() { bloquePareja.style.display = parejaSi.checked ? 'block' : 'none'; }
+    parejaSi.addEventListener('change', togglePareja);
+    parejaNo.addEventListener('change', togglePareja);
+
+    const smTriggers = document.querySelectorAll('.sm-trigger');
+    const smNinguno = document.getElementById('sm_ninguno');
+    const bloqueSM = document.getElementById('bloque_sm');
+    smTriggers.forEach(t => { t.addEventListener('change', () => { bloqueSM.style.display = smNinguno.checked ? 'none' : 'block'; }); });
+
+    const tdahSi = document.getElementById('tdah_si');
+    const tdahNo = document.getElementById('tdah_no');
+    const bloqueTdah = document.getElementById('bloque_tdah');
+    const txTdahSi = document.getElementById('tx_tdah_si');
+    const txTdahNo = document.getElementById('tx_tdah_no');
+    const bloqueTipoTxTdah = document.getElementById('bloque_tipo_tx_tdah');
+
+    tdahSi.addEventListener('change', () => { bloqueTdah.style.display = tdahSi.checked ? 'block' : 'none'; });
+    tdahNo.addEventListener('change', () => { bloqueTdah.style.display = 'none'; bloqueTipoTxTdah.style.display = 'none'; });
+    txTdahSi.addEventListener('change', () => { bloqueTipoTxTdah.style.display = txTdahSi.checked ? 'block' : 'none'; });
+    txTdahNo.addEventListener('change', () => { bloqueTipoTxTdah.style.display = 'none'; });
+</script>
+</body>
+</html>
